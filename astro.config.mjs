@@ -4,4 +4,7 @@ import { defineConfig } from 'astro/config';
 export default defineConfig({
   site: 'https://jaeseobchoi.github.io',
   output: 'static',
+  build: {
+    assets: 'assets',
+  },
 });
