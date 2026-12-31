@@ -211,7 +211,7 @@ h1, h2, h3 {
 /* Hero */
 .hero {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
+  grid-template-columns: 1.35fr 0.65fr;
   gap: 44px;
   align-items: center;
   padding: 20px 0 12px;
@@ -286,6 +286,7 @@ h1, h2, h3 {
   border: 1px solid var(--border);
   box-shadow: var(--shadow-md);
   background: var(--bg-elevated);
+  margin: 0;
 }
 
 .hero-visual img {
@@ -294,11 +295,48 @@ h1, h2, h3 {
   object-fit: cover;
 }
 
+.hero-portrait {
+  max-width: 270px;
+  width: 100%;
+  justify-self: end;
+}
+
+.hero-portrait img {
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: center 15%;
+}
+
 .hero-caption {
   padding: 12px 16px;
   font-size: 0.82rem;
   color: var(--text-faint);
   border-top: 1px solid var(--border);
+  text-align: center;
+}
+
+.about-intro {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.about-avatar {
+  flex-shrink: 0;
+  width: 112px;
+  height: 140px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  background: var(--bg-elevated);
+}
+
+.about-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 15%;
 }
 
 /* Essay List */
@@ -706,6 +744,17 @@ h1, h2, h3 {
   .hero {
     grid-template-columns: 1fr;
     gap: 28px;
+  }
+
+  .hero-portrait {
+    justify-self: center;
+    max-width: 240px;
+  }
+
+  .about-intro {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
   }
 
   .brand-en {

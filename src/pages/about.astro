@@ -5,14 +5,19 @@ import { SITE } from '../data/site';
 
 <BaseLayout title={`소개 | ${SITE.shortTitle}`} description={`${SITE.shortTitle} 프로필 및 주요 이력`}>
   <div class="prose-container">
-    <section class="page-intro">
-      <div class="hero-eyebrow">Profile · About</div>
-      <h1 class="page-title">안녕하세요, {SITE.shortTitle}입니다.</h1>
-      <p class="page-lead">
-        1990년 삼성 입사 이후 30여 년간 삼성SDS와 에스코어(S-Core)에서 소프트웨어, 신사업,
-        인공지능(AI), 그리고 기업 경영의 현장을 걸어왔습니다.
-        이곳은 그동안 현장에서 배운 생각들과 일상의 풍경을 천천히 나누는 개인 서재입니다.
-      </p>
+    <section class="page-intro about-intro">
+      <div class="about-avatar">
+        <img src="/images/profile.jpg" alt="최재섭 프로필 사진" />
+      </div>
+      <div>
+        <div class="hero-eyebrow">Profile · About</div>
+        <h1 class="page-title">안녕하세요, {SITE.shortTitle}입니다.</h1>
+        <p class="page-lead">
+          1990년 삼성 입사 이후 30여 년간 삼성SDS와 에스코어(S-Core)에서 소프트웨어, 신사업,
+          인공지능(AI), 그리고 기업 경영의 현장을 걸어왔습니다.
+          이곳은 그동안 현장에서 배운 생각들과 일상의 풍경을 천천히 나누는 개인 서재입니다.
+        </p>
+      </div>
     </section>
 
     <section class="now-card">
