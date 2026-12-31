@@ -53,8 +53,23 @@ const formatDate = (date: Date) =>
       </figure>
     )}
 
-    <div class="prose">
+    <div class="prose" id="essay-prose">
       <Content />
+    </div>
+
+    <div class="lightbox" id="essay-lightbox" role="dialog" aria-modal="true" aria-label="이미지 크게 보기">
+      <div class="lightbox-inner">
+        <button type="button" class="lightbox-close" id="elb-close" aria-label="닫기">×</button>
+        <img class="lightbox-img" id="elb-img" src="" alt="" />
+        <div class="lightbox-body">
+          <div class="lightbox-meta" id="elb-counter"></div>
+          <p class="lightbox-caption" id="elb-caption"></p>
+          <div class="lightbox-nav" id="elb-nav">
+            <button type="button" class="lightbox-nav-btn" id="elb-prev">← 이전 사진</button>
+            <button type="button" class="lightbox-nav-btn" id="elb-next">다음 사진 →</button>
+          </div>
+        </div>
+      </div>
     </div>
 
     <nav
@@ -76,4 +91,54 @@ const formatDate = (date: Date) =>
       </div>
     </nav>
   </article>
+
+  <script is:inline>
+    const prose = document.getElementById('essay-prose');
+    const imgs = prose ? Array.from(prose.querySelectorAll('img')) : [];
+    const lb = document.getElementById('essay-lightbox');
+    const lbImg = document.getElementById('elb-img');
+    const lbCounter = document.getElementById('elb-counter');
+    const lbCaption = document.getElementById('elb-caption');
+    const lbNav = document.getElementById('elb-nav');
+    const lbClose = document.getElementById('elb-close');
+    const lbPrev = document.getElementById('elb-prev');
+    const lbNext = document.getElementById('elb-next');
+
+    let idx = 0;
+
+    function show(i) {
+      if (!imgs.length) return;
+      idx = (i + imgs.length) % imgs.length;
+      const target = imgs[idx];
+      lbImg.src = target.getAttribute('src') || '';
+      lbImg.alt = target.getAttribute('alt') || '';
+      lbCounter.textContent = imgs.length > 1 ? `${idx + 1} / ${imgs.length}` : '';
+      lbCaption.textContent = target.getAttribute('alt') || '';
+      lbNav.style.display = imgs.length > 1 ? 'flex' : 'none';
+      lb.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function hide() {
+      lb.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    imgs.forEach((img, i) => {
+      img.addEventListener('click', () => show(i));
+    });
+
+    lbClose?.addEventListener('click', hide);
+    lbPrev?.addEventListener('click', () => show(idx - 1));
+    lbNext?.addEventListener('click', () => show(idx + 1));
+    lb?.addEventListener('click', (e) => {
+      if (e.target === lb) hide();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (!lb?.classList.contains('open')) return;
+      if (e.key === 'Escape') hide();
+      if (e.key === 'ArrowRight' && imgs.length > 1) show(idx + 1);
+      if (e.key === 'ArrowLeft' && imgs.length > 1) show(idx - 1);
+    });
+  </script>
 </BaseLayout>
