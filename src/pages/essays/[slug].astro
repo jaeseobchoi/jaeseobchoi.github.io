@@ -1,0 +1,79 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../data/site';
+
+export async function getStaticPaths() {
+  const essays = (await getCollection('essays', ({ data }) => !data.draft)).sort(
+    (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+  );
+  return essays.map((essay, index) => ({
+    params: { slug: essay.id },
+    props: {
+      essay,
+      prevEssay: essays[index + 1] ?? null,
+      nextEssay: essays[index - 1] ?? null,
+    },
+  }));
+}
+
+const { essay, prevEssay, nextEssay } = Astro.props;
+const { Content } = await render(essay);
+
+const formatDate = (date: Date) =>
+  date.toLocaleDateString('ko-KR', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+  });
+---
+
+<BaseLayout title={`${essay.data.title} | ${SITE.shortTitle}`} description={essay.data.description}>
+  <article class="prose-container">
+    <header class="article-header">
+      <span class="essay-category">{essay.data.category}</span>
+      <h1 class="article-title">{essay.data.title}</h1>
+      <div class="article-meta">
+        <time datetime={essay.data.pubDate.toISOString()}>
+          {formatDate(essay.data.pubDate)}
+        </time>
+        {essay.data.tags.length > 0 && (
+          <span>· {essay.data.tags.map((t) => `#${t}`).join(' ')}</span>
+        )}
+      </div>
+    </header>
+
+    {essay.data.coverImage && (
+      <figure style="margin: 0 0 36px;">
+        <img
+          src={essay.data.coverImage}
+          alt={essay.data.title}
+          style="width: 100%; border-radius: var(--radius); border: 1px solid var(--border);"
+        />
+      </figure>
+    )}
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    <nav
+      aria-label="글 이동"
+      style="margin-top: 64px; padding-top: 28px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;"
+    >
+      <a href="/essays" class="section-more">← 에세이 목록으로</a>
+      <div style="display: flex; gap: 18px; flex-wrap: wrap;">
+        {prevEssay && (
+          <a href={`/essays/${prevEssay.id}`} class="section-more">
+            이전 글: {prevEssay.data.title}
+          </a>
+        )}
+        {nextEssay && (
+          <a href={`/essays/${nextEssay.id}`} class="section-more">
+            다음 글: {nextEssay.data.title}
+          </a>
+        )}
+      </div>
+    </nav>
+  </article>
+</BaseLayout>

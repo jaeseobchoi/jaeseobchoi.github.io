@@ -1,0 +1,84 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+import photos from '../data/photos.json';
+
+const allEssays = (await getCollection('essays', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+const recentEssays = allEssays.slice(0, 4);
+const featuredPhotos = photos.slice(1, 4);
+
+const formatDate = (date: Date) =>
+  date.toLocaleDateString('ko-KR', {
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  });
+---
+
+<BaseLayout title={SITE.title} description={SITE.description}>
+  <section class="hero">
+    <div>
+      <div class="hero-eyebrow">{SITE.englishName} · Personal Archive</div>
+      <h1 class="hero-title">{SITE.tagline}</h1>
+      <p class="hero-desc">{SITE.intro}</p>
+      <div class="hero-actions">
+        <a href="/essays" class="btn btn-primary">에세이 읽기</a>
+        <a href="/about" class="btn btn-secondary">프로필 소개</a>
+        <a href="/photos" class="btn btn-secondary">사진 보기</a>
+      </div>
+    </div>
+    <figure class="hero-visual">
+      <img
+        src="/images/photos/morning-study.jpg"
+        alt="아침 빛이 드는 조용한 서재 책상"
+      />
+      <figcaption class="hero-caption">
+        서재에서 — 생각과 계절의 빛을 기록하는 공간 (샘플 사진 · 추후 직접 찍은 사진으로 교체 가능)
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="section">
+    <div class="section-header">
+      <h2 class="section-title">최근 에세이</h2>
+      <a href="/essays" class="section-more">전체 글 보기 →</a>
+    </div>
+    <div class="essay-list">
+      {recentEssays.map((essay) => (
+        <a href={`/essays/${essay.id}`} class="essay-item">
+          <div class="essay-meta">{formatDate(essay.data.pubDate)}</div>
+          <div>
+            <span class="essay-category">{essay.data.category}</span>
+            <h3 class="essay-title">{essay.data.title}</h3>
+            <p class="essay-excerpt">{essay.data.description}</p>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-header">
+      <h2 class="section-title">시선, 사진</h2>
+      <a href="/photos" class="section-more">갤러리 전체 보기 →</a>
+    </div>
+    <div class="photo-grid photo-grid-three">
+      {featuredPhotos.map((photo) => (
+        <a href="/photos" class="photo-card">
+          <div class="photo-frame">
+            <img src={photo.src} alt={photo.title} loading="lazy" />
+          </div>
+          <div class="photo-info">
+            <h3 class="photo-title">{photo.title}</h3>
+            <p class="photo-sub">
+              {photo.location} · {photo.date}
+            </p>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,77 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../data/site';
+
+const essays = (await getCollection('essays', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+
+const categories = ['전체', '일상과 단상', 'AI와 기술', '경영과 리더십', '여행과 책'];
+
+const formatDate = (date: Date) =>
+  date.toLocaleDateString('ko-KR', {
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  });
+---
+
+<BaseLayout title={`에세이 | ${SITE.shortTitle}`} description="기술, 경영, 그리고 일상에 대한 기록">
+  <div class="prose-container">
+    <section class="page-intro">
+      <div class="hero-eyebrow">Essays · Writing</div>
+      <h1 class="page-title">에세이</h1>
+      <p class="page-lead">
+        현장에서 마주한 질문들, 책과 여행에서 얻은 여운, 그리고 조용한 일상의 생각들을 적어 내려갑니다.
+      </p>
+    </section>
+
+    <div class="filter-bar" role="tablist" aria-label="에세이 카테고리">
+      {categories.map((cat, idx) => (
+        <button
+          type="button"
+          class:list={['filter-chip', { active: idx === 0 }]}
+          data-category={cat}
+        >
+          {cat}
+        </button>
+      ))}
+    </div>
+
+    <div class="essay-list" id="essay-list">
+      {essays.map((essay) => (
+        <a
+          href={`/essays/${essay.id}`}
+          class="essay-item"
+          data-category={essay.data.category}
+        >
+          <div class="essay-meta">{formatDate(essay.data.pubDate)}</div>
+          <div>
+            <span class="essay-category">{essay.data.category}</span>
+            <h2 class="essay-title">{essay.data.title}</h2>
+            <p class="essay-excerpt">{essay.data.description}</p>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+
+  <script is:inline>
+    const buttons = document.querySelectorAll('.filter-chip');
+    const items = document.querySelectorAll('#essay-list .essay-item');
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        buttons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const selected = btn.getAttribute('data-category');
+
+        items.forEach((item) => {
+          const cat = item.getAttribute('data-category');
+          item.style.display = selected === '전체' || cat === selected ? '' : 'none';
+        });
+      });
+    });
+  </script>
+</BaseLayout>

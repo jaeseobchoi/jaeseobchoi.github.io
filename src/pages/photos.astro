@@ -1,0 +1,125 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+import photos from '../data/photos.json';
+
+const categories = ['전체', '일상', '풍경', '여행'];
+---
+
+<BaseLayout title={`사진 | ${SITE.shortTitle}`} description="일상과 여행의 시선을 담은 사진 갤러리">
+  <section class="page-intro">
+    <div class="hero-eyebrow">Photography · Gallery</div>
+    <h1 class="page-title">사진</h1>
+    <p class="page-lead">
+      빛이 머무는 순간과 걸음을 멈추게 만든 풍경들을 모았습니다. 사진을 클릭하면 큰 화면으로 감상할 수 있습니다.
+    </p>
+  </section>
+
+  <div class="filter-bar" role="tablist" aria-label="사진 카테고리">
+    {categories.map((cat, idx) => (
+      <button
+        type="button"
+        class:list={['filter-chip', { active: idx === 0 }]}
+        data-category={cat}
+      >
+        {cat}
+      </button>
+    ))}
+  </div>
+
+  <div class="photo-grid" id="photo-grid">
+    {photos.map((photo, index) => (
+      <button
+        type="button"
+        class="photo-card"
+        data-category={photo.category}
+        data-index={index}
+      >
+        <div class="photo-frame">
+          <img src={photo.src} alt={photo.title} loading="lazy" />
+        </div>
+        <div class="photo-info">
+          <h2 class="photo-title">{photo.title}</h2>
+          <p class="photo-sub">
+            {photo.location} · {photo.date} · {photo.category}
+          </p>
+        </div>
+      </button>
+    ))}
+  </div>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="사진 크게 보기">
+    <div class="lightbox-inner">
+      <button type="button" class="lightbox-close" id="lightbox-close" aria-label="닫기">
+        ×
+      </button>
+      <img class="lightbox-img" id="lightbox-img" src="" alt="" />
+      <div class="lightbox-body">
+        <h3 id="lightbox-title" style="font-size: 1.2rem;"></h3>
+        <div class="lightbox-meta" id="lightbox-meta"></div>
+        <p class="lightbox-caption" id="lightbox-caption"></p>
+      </div>
+    </div>
+  </div>
+
+  <script is:inline define:vars={{ photos }}>
+    const chips = document.querySelectorAll('.filter-chip');
+    const cards = document.querySelectorAll('#photo-grid .photo-card');
+    const lightbox = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lightbox-img');
+    const lbTitle = document.getElementById('lightbox-title');
+    const lbMeta = document.getElementById('lightbox-meta');
+    const lbCaption = document.getElementById('lightbox-caption');
+    const lbClose = document.getElementById('lightbox-close');
+
+    let currentIdx = 0;
+
+    function openLightbox(idx) {
+      currentIdx = idx;
+      const item = photos[idx];
+      if (!item) return;
+      lbImg.src = item.src;
+      lbImg.alt = item.title;
+      lbTitle.textContent = item.title;
+      lbMeta.textContent = `${item.location} · ${item.date} · ${item.category}`;
+      lbCaption.textContent = item.caption;
+      lightbox.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    chips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        chips.forEach((c) => c.classList.remove('active'));
+        chip.classList.add('active');
+        const selected = chip.getAttribute('data-category');
+        cards.forEach((card) => {
+          const cat = card.getAttribute('data-category');
+          card.style.display = selected === '전체' || cat === selected ? '' : 'none';
+        });
+      });
+    });
+
+    cards.forEach((card) => {
+      card.addEventListener('click', () => {
+        openLightbox(Number(card.getAttribute('data-index')));
+      });
+    });
+
+    lbClose.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (!lightbox.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowRight') openLightbox((currentIdx + 1) % photos.length);
+      if (e.key === 'ArrowLeft') openLightbox((currentIdx - 1 + photos.length) % photos.length);
+    });
+  </script>
+</BaseLayout>

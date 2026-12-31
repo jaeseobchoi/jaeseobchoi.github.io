@@ -1,0 +1,107 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout title={`소개 | ${SITE.shortTitle}`} description={`${SITE.shortTitle} 프로필 및 주요 이력`}>
+  <div class="prose-container">
+    <section class="page-intro">
+      <div class="hero-eyebrow">Profile · About</div>
+      <h1 class="page-title">안녕하세요, {SITE.shortTitle}입니다.</h1>
+      <p class="page-lead">
+        1990년 삼성 입사 이후 30여 년간 삼성SDS와 에스코어(S-Core)에서 소프트웨어, 신사업,
+        인공지능(AI), 그리고 기업 경영의 현장을 걸어왔습니다.
+        이곳은 그동안 현장에서 배운 생각들과 일상의 풍경을 천천히 나누는 개인 서재입니다.
+      </p>
+    </section>
+
+    <section class="now-card">
+      <div class="now-header">
+        <h2 style="font-size: 1.15rem;">지금 (Now)</h2>
+        <span style="font-size: 0.83rem; color: var(--text-faint);">
+          {SITE.now.updated} 업데이트
+        </span>
+      </div>
+      <ul class="now-list">
+        {SITE.now.items.map((item) => (
+          <li>{item}</li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="section" style="margin-top: 48px;">
+      <div class="section-header">
+        <h2 class="section-title">걸어온 길</h2>
+      </div>
+      <div class="timeline">
+        {SITE.career.map((item) => (
+          <div class="timeline-item">
+            <div class="timeline-period">{item.period}</div>
+            <div>
+              <div class="timeline-org">{item.org}</div>
+              <div class="timeline-role">{item.role}</div>
+              <p class="timeline-detail">{item.detail}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="section" style="margin-top: 52px;">
+      <div class="section-header">
+        <h2 class="section-title">학력</h2>
+      </div>
+      <div class="timeline">
+        {SITE.education.map((edu) => (
+          <div class="timeline-item" style="padding-bottom: 18px;">
+            <div class="timeline-period">{edu.degree}</div>
+            <div class="timeline-org" style="font-size: 1.05rem;">{edu.school}</div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="section" style="margin-top: 52px;">
+      <div class="section-header">
+        <h2 class="section-title">주요 강연 및 언론 인터뷰</h2>
+      </div>
+      <div class="timeline">
+        {SITE.talks.map((talk) => (
+          <div class="timeline-item" style="padding-bottom: 20px;">
+            <div class="timeline-period">{talk.year}</div>
+            <div>
+              <div class="timeline-org" style="font-size: 1.06rem;">{talk.title}</div>
+              <p class="timeline-detail">{talk.note}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="section" style="margin-top: 52px;">
+      <div class="section-header">
+        <h2 class="section-title">연락처</h2>
+      </div>
+      <p style="color: var(--text-muted); margin-top: 0;">
+        글에 대한 의견이나 반가운 안부는 언제든 환영합니다.
+      </p>
+      <div class="hero-actions" style="margin-top: 16px;">
+        {SITE.contact.email && (
+          <a href={`mailto:${SITE.contact.email}`} class="btn btn-secondary">
+            이메일 보내기
+          </a>
+        )}
+        {SITE.contact.github && (
+          <a href={SITE.contact.github} target="_blank" rel="noreferrer" class="btn btn-secondary">
+            GitHub
+          </a>
+        )}
+        {SITE.contact.linkedin && (
+          <a href={SITE.contact.linkedin} target="_blank" rel="noreferrer" class="btn btn-secondary">
+            LinkedIn
+          </a>
+        )}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

@@ -1,0 +1,38 @@
+[
+  {
+    "id": "morning-study",
+    "src": "/images/photos/morning-study.jpg",
+    "title": "아침 빛이 드는 책상",
+    "date": "2026.12",
+    "location": "서울, 서재",
+    "category": "일상",
+    "caption": "하루를 시작하기 전, 창가로 들어오는 조용한 빛과 따뜻한 차 한 잔. 생각을 정리하기 가장 좋은 시간입니다."
+  },
+  {
+    "id": "autumn-trail",
+    "src": "/images/photos/autumn-trail.jpg",
+    "title": "가을 숲길의 오후",
+    "date": "2026.11",
+    "location": "서울, 산책길",
+    "category": "풍경",
+    "caption": "빠르게 달리던 걸음을 잠시 늦추고 계절의 색을 바라본 오후. 오래 걸을수록 생각이 맑아집니다."
+  },
+  {
+    "id": "hanok-eaves",
+    "src": "/images/photos/hanok-eaves.jpg",
+    "title": "처마와 오후의 선",
+    "date": "2026.10",
+    "location": "서울, 북촌",
+    "category": "풍경",
+    "caption": "오랜 시간을 견딘 기와와 나무 처마의 고요한 곡선. 좋은 구조는 시간이 지나도 질리지 않습니다."
+  },
+  {
+    "id": "jeju-dusk",
+    "src": "/images/photos/jeju-dusk.jpg",
+    "title": "해 질 녘 수평선",
+    "date": "2026.09",
+    "location": "제주, 해안가",
+    "category": "여행",
+    "caption": "검은 현무암 너머로 낮과 밤이 천천히 교차하는 순간. 바다를 보고 있으면 복잡했던 질문들이 단순해집니다."
+  }
+]
