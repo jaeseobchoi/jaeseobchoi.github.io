@@ -44,12 +44,19 @@ export const SITE = {
   ],
   education: [
     {
+      degree: '공학박사 (2024)',
+      school: '숭실대학교 대학원 컴퓨터공학과',
+      note: '', // 추후 학위논문 제목 입력 예정
+    },
+    {
       degree: '경영학 석사',
       school: '성균관대학교 경영대학원',
+      note: '',
     },
     {
       degree: '조선공학 학사',
       school: '서울대학교',
+      note: '',
     },
   ],
   talks: [

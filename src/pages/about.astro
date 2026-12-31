@@ -60,7 +60,10 @@ import { SITE } from '../data/site';
         {SITE.education.map((edu) => (
           <div class="timeline-item" style="padding-bottom: 18px;">
             <div class="timeline-period">{edu.degree}</div>
-            <div class="timeline-org" style="font-size: 1.05rem;">{edu.school}</div>
+            <div>
+              <div class="timeline-org" style="font-size: 1.05rem;">{edu.school}</div>
+              {edu.note && <p class="timeline-detail">{edu.note}</p>}
+            </div>
           </div>
         ))}
       </div>
